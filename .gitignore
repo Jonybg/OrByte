@@ -1,0 +1,4 @@
+front/node_modules/
+front/.angular/
+front/dist/
+.DS_Store
