@@ -1,12 +1,20 @@
 @import 'tailwindcss';
 
-:root{
- --font-body: "Inter", sans-serif;
- --color-primary: #1e1b4b;
- --color-secondary: #06b6d4;
- --color-tertiary: #f59e0b;
- --color-neutral: #64748b;
- --color-danger: red;
+:root {
+  --font-body: "Inter", sans-serif;
+  --color-primary: #1e1b4b;
+  --color-secondary: #06b6d4;
+  --color-tertiary: #f59e0b;
+  --color-neutral: #64748b;
+  --color-danger: #ef4444;       
+  --color-bg-main: #ffffff;
+  --color-bg-alt: #f8fafc;
+  --color-bg-hover: #f1f5f9;
+  --color-border: #cbd5e1;
+  --color-border-focus: #64748b;
+  --color-shadow: rgba(0, 0, 0, 0.15);
+  --color-overlay: rgba(0, 0, 0, 0.5);
+  --color-white: #ffffff;
 }
 
 
@@ -14,4 +22,27 @@
 body {
   margin: 0;
   font-family: var(--font-body);
+  background-color: var(--color-bg-main);
+}
+
+
+.swal-orbit-neon .swal2-icon.swal2-error {
+  border-color: var(--color-danger) !important;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.5) !important; 
+}
+.swal-orbit-neon .swal2-icon.swal2-error [class^='swal2-x-mark-line'] {
+  background-color: var(--color-danger) !important; 
+}
+
+.swal-orbit-neon .swal2-icon.swal2-warning {
+  border-color: var(--color-tertiary) !important;
+  color: var(--color-tertiary) !important;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.5) !important; 
+}
+
+.swal-orbit-neon .swal2-confirm {
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+  padding: 0.6rem 2rem !important;
+  border-radius: 50px !important;
 }

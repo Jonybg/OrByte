@@ -1,0 +1,95 @@
+import { Injectable } from '@angular/core';
+import Swal from 'sweetalert2';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class AlertsService {
+
+  loginSuccess() {
+    Swal.fire({
+      title: '¡Bienvenido a Orbit!',
+      text: 'Conectando con el universo...',
+      imageUrl: 'logo.png',
+      imageWidth: 80,
+      imageHeight: 80,
+      imageAlt: 'Orbit Logo',
+      timer: 2000,
+      timerProgressBar: true, 
+      showConfirmButton: false,
+      draggable: true,
+      customClass: {
+        popup: 'swal-orbit-neon'
+      }
+    });
+  }
+
+  loginFail() {
+    Swal.fire({
+      icon: 'error',
+      title: 'Oops...',
+      text: 'Credenciales incorrectas, revisá el correo o la contraseña.',
+      iconColor: 'var(--color-danger)',
+      confirmButtonColor: 'var(--color-primary)',
+      customClass: {
+        popup: 'swal-orbit-neon'
+      }
+    });
+  }
+
+
+  registerSuccess() {
+    Swal.fire({
+      title: '¡Registro Exitoso!',
+      text: 'Ya sos parte de la comunidad de Orbit.',
+      imageUrl: 'logo.png', 
+      imageWidth: 80,
+      imageHeight: 80,
+      imageAlt: 'Orbit Logo',
+      confirmButtonText: 'Genial',
+      confirmButtonColor: 'var(--color-secondary)',  
+      draggable: true,
+      customClass: {
+        popup: 'swal-orbit-neon'
+      }
+    });
+  }
+
+  registerEmailYaExiste() {
+    Swal.fire({
+      icon: 'warning', 
+      iconHtml: '⚠️',
+      title: 'El correo ya existe',
+      text: 'El email ingresado ya está registrado en nuestra comunidad.',
+      confirmButtonColor: 'var(--color-primary)',
+      customClass: {
+        popup: 'swal-orbit-neon'
+      }
+    });
+  }
+
+  registerUsernameYaExiste() {
+    Swal.fire({
+      icon: 'warning',
+      title: 'Nombre de usuario ocupado',
+      text: 'El username elegido ya está en uso. ¡Probá con otro combinación!',
+      confirmButtonColor: 'var(--color-primary)',
+      customClass: {
+        popup: 'swal-orbit-neon'
+      }
+    });
+  }
+
+  registerFail() {
+    Swal.fire({
+      icon: 'error',
+      title: 'Oops...',
+      text: 'Hubo un error en el servidor. ¡Intentá de nuevo más tarde!',
+      iconColor: 'var(--color-danger)',
+      confirmButtonColor: 'var(--color-primary)',
+      customClass: {
+        popup: 'swal-orbit-neon'
+      }
+    });
+  }
+}

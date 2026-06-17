@@ -1,0 +1,67 @@
+import { Component, inject } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AlertsService } from '../../../shared/components/alerts/alert.component';
+import { AuthService } from '../../../core/services/auth.service';
+import { firstValueFrom } from 'rxjs';
+import { Router } from '@angular/router';
+
+
+@Component({
+  selector: 'app-login',
+  imports: [ReactiveFormsModule],
+  templateUrl: './login.html',
+  styleUrl: './login.css',
+})
+export class Login {
+  private alerts  = inject(AlertsService);
+  private authService = inject(AuthService);
+  private router = inject(Router)
+  loading = false;
+  form = new FormGroup({
+    correo: new FormControl("", [Validators.required, Validators.email]),
+    contrasena: new FormControl("", [Validators.required])
+  });
+
+  async login() {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    this.loading = true;
+
+    try {
+      const raw = this.form.getRawValue();
+      
+      const datosLogin = {
+        identifier: raw.correo?.trim().toLowerCase() ?? '', 
+        contrasena: raw.contrasena ?? ''                  
+      };
+
+      const respuesta = await firstValueFrom(this.authService.login(datosLogin));
+      
+      localStorage.setItem('token', respuesta.token);
+      console.log(respuesta)
+
+      localStorage.setItem('user', JSON.stringify(respuesta.usuario));
+
+
+      
+      this.alerts.loginSuccess();
+      setTimeout(() => {
+        this.router.navigate(['/home/publicaciones']);
+      }, 1500); 
+
+    } catch (err: any) {
+      console.error('Error en login:', err);
+      
+      if (err.status === 401 || err.status === 400) {
+        this.alerts.loginFail();
+      } else {
+        this.alerts.registerFail();
+      }
+    } finally {
+      this.loading = false;
+    }
+  }
+}
