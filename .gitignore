@@ -1,4 +1,13 @@
 front/node_modules/
 front/.angular/
 front/dist/
+front/.env
+
+back/node_modules/
+back/dist/
+back/.env
+
 .DS_Store
+*.log
+.vscode/
+.idea/
