@@ -1,151 +1,181 @@
-<section>
+<section class="register-section">
 
-<form (ngSubmit)="verDatos()"  [formGroup]="form">
-    <img src="logo.png" alt="">
-<h1>Unete a la Comunidad de Orbit!</h1>
-<h2>Crea tu perfil y conecta con miles de usuarios</h2>
+  <form (ngSubmit)="register()" [formGroup]="form" class="register-form">
+    <img src="logo.png" alt="Orbit Logo" class="form-logo">
+    
+    <h1>Unete a la Comunidad de Orbit!</h1>
+    <h2>Crea tu perfil y conecta con miles de usuarios</h2>
+
     <label for="nombre">Nombre:</label>
     <input placeholder="Ej: Jonathan" id="nombre" formControlName="nombre" type="text">
 
     @if (form.get('nombre')?.touched) {
-        @if (form.get('nombre')?.hasError('required')) {
-            <span>El nombre es requerido</span>
-        }
-
-        @else if (form.get('nombre')?.hasError('minlength')) {
-            <span>El nombre debe tener almenos 2 caracteres</span>
-        }
-         @else if (form.get('nombre')?.hasError('maxlength')) {
-            <span>El nombre no debe superar los 10 caracteres</span>
-        }
+      @if (form.get('nombre')?.hasError('required')) {
+        <span class="error-text">El nombre es requerido</span>
+      }
+      @else if (form.get('nombre')?.hasError('minlength')) {
+        <span class="error-text">El nombre debe tener almenos 2 caracteres</span>
+      }
+      @else if (form.get('nombre')?.hasError('maxlength')) {
+        <span class="error-text">El nombre no debe superar los 10 caracteres</span>
+      }
     }
 
     <label for="apellido">Apellido:</label>
-    <input  placeholder="EJ: Bello" id="apellido" formControlName="apellido" type="text">
+    <input placeholder="EJ: Bello" id="apellido" formControlName="apellido" type="text">
 
     @if (form.get('apellido')?.touched) {
-        @if (form.get('apellido')?.hasError('required')) {
-            <span>El Apellido es requerido</span>
-        }
-
-        @else if (form.get('apellido')?.hasError('minlength')) {
-            <span>El apellido debe tener almenos 2 caracteres</span>
-        }
-
-        @else if (form.get('apellido')?.hasError('maxlength')) {
-            <span>El apellido no debe superar los 10 caracteres</span>
-        }
+      @if (form.get('apellido')?.hasError('required')) {
+        <span class="error-text">El Apellido es requerido</span>
+      }
+      @else if (form.get('apellido')?.hasError('minlength')) {
+        <span class="error-text">El apellido debe tener almenos 2 caracteres</span>
+      }
+      @else if (form.get('apellido')?.hasError('maxlength')) {
+        <span class="error-text">El apellido no debe superar los 10 caracteres</span>
+      }
     }
+
     <label for="correo">Correo:</label>
-    <input  placeholder="EJ: jonathanbello@gmail.com" id="correo" formControlName="correo" type="email">
+    <input placeholder="EJ: jonathanbello@gmail.com" id="correo" formControlName="correo" type="email">
 
     @if (form.get('correo')?.touched) {
-        @if(form.get('correo')?.hasError('required')){
-            <span>El Correo Electronico es requerido</span>
-        }
-
-        @else if (form.get('correo')?.hasError('email')) {
-            <span>El Formato del correo no es valido</span>
-        }
+      @if(form.get('correo')?.hasError('required')){
+        <span class="error-text">El Correo Electronico es requerido</span>
+      }
+      @else if (form.get('correo')?.hasError('email')) {
+        <span class="error-text">El Formato del correo no es valido</span>
+      }
     }
 
-    <label for="nombreUsuario">Nombre de usuario:</label>
-    <input placeholder="EJ: jonybello123" id="nombreUsuario" formControlName="nombreUsuario" type="text">
+    <label for="username">Nombre de usuario:</label>
+    <input placeholder="EJ: jonybello123" id="username" formControlName="username" type="text">
 
-
-    @if (form.get('nombreUsuario')?.touched) {
-        @if (form.get('nombreUsuario')?.hasError('required')) {
-            <span>El nombre de usuario es requerido</span>
-        }
-
-        @else if (form.get('nombreUsuario')?.hasError('pattern')) {
-            <span>Solo se permiten letras y números</span>
-        }
-
-        @else if (form.get('nombreUsuario')?.hasError('minlength')) {
-            <span>El nombre de usuario debe tener un minimo de  3 caracteres</span>
-        }
-
-
-        @else if(form.get('nombreUsuario')?.hasError('maxlength')){
-            <span>El nombre de usuario no debe superar los 15 caracteres</span>
-        }
-
+    @if (form.get('username')?.touched) {
+      @if (form.get('username')?.hasError('required')) {
+        <span class="error-text">El nombre de usuario es requerido</span>
+      }
+      @else if (form.get('username')?.hasError('pattern')) {
+        <span class="error-text">Solo se permiten letras y números</span>
+      }
+      @else if (form.get('username')?.hasError('minlength')) {
+        <span class="error-text">El nombre de usuario debe tener un minimo de 3 caracteres</span>
+      }
+      @else if(form.get('username')?.hasError('maxlength')){
+        <span class="error-text">El nombre de usuario no debe superar los 15 caracteres</span>
+      }
     }
 
-    <label for="contraseña">Contraseña:</label>
-    <input id="contraseña" formControlName="contraseña"  placeholder="*******" type="password">
+    <label for="contrasena">Contraseña:</label>
+    <input id="contrasena" formControlName="contrasena" placeholder="*******" type="password">
 
-    @if(form.get('contraseña')?.touched){
-        @if(form.get('contraseña')?.hasError('required')){
-            <span>La contraseña es requerida</span>
-        }
-
-        @else if (form.get('contraseña')?.hasError('pattern')) {
-            <span>Formato de contraseña invalido. la contraseña debe contener un minimo de 8 caracteres almenos una letra mayuscula y un numero</span>
-        }
+    @if(form.get('contrasena')?.touched){
+      @if(form.get('contrasena')?.hasError('required')){
+        <span class="error-text">La contraseña es requerida</span>
+      }
+      @else if (form.get('contrasena')?.hasError('pattern')) {
+        <span class="error-text">Formato de contraseña invalido. la contraseña debe contener un minimo de 8 caracteres almenos una letra mayuscula y un numero</span>
+      }
     }
 
     <label for="repetirContraseña">Repita su contraseña:</label>
     <input type="password" id="repetirContraseña" formControlName="repetirContraseña" placeholder="*******">
 
     @if (form.get('repetirContraseña')?.touched) {
-        @if (form.get('repetirContraseña')?.hasError('required')) {
-            <span>La contraseña es requerida</span>
-        }
-
-        @else if (form.get('contraseña')?.value !== form.get('repetirContraseña')?.value) {
-            <span>las contraseñas no coinciden.</span>
-        }
+      @if (form.get('repetirContraseña')?.hasError('required')) {
+        <span class="error-text">La contraseña es requerida</span>
+      }
+      @else if (form.get('contrasena')?.value !== form.get('repetirContraseña')?.value) {
+        <span class="error-text">las contraseñas no coinciden.</span>
+      }
     }
 
 
+    
+  <label for="perfil">Tipo de cuenta:</label>
+    <select id="perfil" formControlName="perfil" class="select-perfil">
+      <option value="usuario" selected>Usuario </option>
+      <option value="administrador">Administrador</option>
+    </select>
 
-    <label for="fechaNamiciento">Fecha de nacimiento:</label>
-    <input  max="2013-06-10" id="fechaNamiciento" formControlName="fechaNamiciento"  type="date">
-
-    @if (form.get('fechaNamiciento')?.touched) {
-
-    @if (form.get('fechaNamiciento')?.hasError('required')) {
-        <span>La fecha de nacimiento es obligatoria.</span>
-    }
-
+    @if (form.get('perfil')?.touched && form.get('perfil')?.hasError('required')) {
+    <span class="error-text">El perfil es requerido</span>
 }
+
+    <label for="fechaNacimiento">Fecha de nacimiento:</label>
+    <input max="2013-06-10" id="fechaNacimiento" formControlName="fechaNacimiento" type="date">
+
+    @if (form.get('fechaNacimiento')?.touched) {
+      @if (form.get('fechaNacimiento')?.hasError('required')) {
+        <span class="error-text">La fecha de nacimiento es obligatoria.</span>
+      }
+    }
 
     <label for="descripcion">Ingrese una breve descripcion:</label>
     <textarea placeholder="EJ: Estudiante de la tecnicatura universitaria de programacion en la UTN buscando nuevas amistades!" name="descripcion" id="descripcion" formControlName="descripcion"></textarea>
 
-
     @if (form.get('descripcion')?.touched) {
-    @if(form.get('descripcion')?.hasError('required')){
-        <span>La descipcion es requerida</span>
+      @if(form.get('descripcion')?.hasError('required')){
+        <span class="error-text">La descipcion es requerida</span>
+      }
+      @else if (form.get('descripcion')?.hasError('minlength')) {
+        <span class="error-text">La descripción debe tener al menos 10 caracteres.</span>
+      }
+      @else if (form.get('descripcion')?.hasError('maxlength')) {
+        <span class="error-text">La descripción no puede superar los 200 caracteres.</span>
+      }
     }
-    @else if (form.get('descripcion')?.hasError('minlength')) {
-        <span>La descripción debe tener al menos 10 caracteres.</span>
+
+    <label class="titulo-imagen">Imagen de perfil</label>
+    
+    <div class="avatar-upload-container">
+      <label for="imagen" class="avatar-scaler cursor-pointer">
+        
+        @if (imagenPreview()) {
+          <img [src]="imagenPreview()" alt="Vista previa de perfil" class="avatar-pic">
+          <div class="avatar-overlay">
+            <span>Cambiar foto</span>
+          </div>
+        } @else {
+          <div class="avatar-placeholder">
+            <img src="logo.png" alt="Logo de Orbit" class="logo-avatar">
+            <span class="upload-hint">Subir foto</span>
+          </div>
+        }
+
+      </label>
+
+      <input 
+        id="imagen" 
+        type="file" 
+        accept="image/*" 
+        hidden
+        (change)="onFileSelected($event)"
+      >
+    </div>
+
+    @if (form.get('nombre')?.touched && !imagenFile()) {
+      <span class="error-mensaje">Debe seleccionar una imagen de perfil.</span>
     }
 
-    @else if (form.get('descripcion')?.hasError('maxlength')) {
-        <span>La descripción no puede superar los 200 caracteres.</span>
-    }
+    <button 
+  [disabled]="form.invalid || loading" 
+  class="submit-button cursor-pointer flex items-center justify-center gap-2" 
+  type="submit"
+>
+  @if (loading) {
+    <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+    </svg>
+    <span>Procesando registro...</span>
+  } @else {
+    <span>Registrarme</span>
+  }
+</button>
 
-}
+    <span class="Icuenta">¿Ya tienes cuenta? <a href="">Inicia Sesion</a></span>
 
-    <label for="imagen">Imagen de perfil:</label>
-
-<label for="imagen" class="cam"><img src="/imagenes/camara.png" alt="Seleccionar imagen de perfil"></label>
-
-<input id="imagen"formControlName="imagen"type="file"accept="image/*"hidden>
-
-    @if (form.get('imagen')?.touched &&
-     form.get('imagen')?.hasError('required')) {
-
-    <span>Debe seleccionar una imagen de perfil.</span>
-
-}
-    <button  [disabled]="form.invalid" class="cursor-pointer" type="submit">Registrarme</button>
-
-    <span class="Icuenta" >¿Ya tienes cuenta? <a href="">Inicia Sesion</a></span>
-
-</form>
+  </form>
 
 </section>
