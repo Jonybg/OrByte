@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../../../core/services/auth.service';
 import { AlertsService } from '../../../shared/components/alerts/alert.component';
 import { Router } from '@angular/router';
+import { fechaMaximaValidator } from '../../../shared/validadores/fechaMaximaValidator';
 
 @Component({
   selector: 'app-register',
@@ -28,7 +29,7 @@ form = new FormGroup({
   contrasena: new FormControl("",[Validators.required,Validators.pattern(/^(?=.*[A-Z])(?=.*\d).{8,}$/)]),
   perfil: new FormControl("usuario", [Validators.required]),
   repetirContraseña: new FormControl("", [Validators.required]),
-  fechaNacimiento : new FormControl("",Validators.required),
+  fechaNacimiento : new FormControl("",[Validators.required,fechaMaximaValidator('2013-06-10')]),
   descripcion: new FormControl('', [ Validators.required, Validators.minLength(10),Validators.maxLength(200)]),
 })
 

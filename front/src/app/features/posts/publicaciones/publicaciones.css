@@ -1,0 +1,129 @@
+.publicaciones-container {
+  min-height: 100vh;
+  background-color: var(--color-bg-alt);
+  padding: 1rem;
+}
+
+.lista-publicaciones {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.form-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.publicacion-form {
+  width: 100% !important;
+  max-width: 600px !important;
+  padding: 1.5rem !important;
+  background-color: var(--color-bg-main) !important;
+  box-shadow: 0 4px 12px var(--color-shadow) !important;
+  border-radius: 12px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem !important;
+}
+
+.publicacion-form h2 {
+  text-align: left !important;
+  margin-bottom: 0.5rem !important;
+  color: var(--color-primary);
+}
+
+.publicacion-form input, 
+.publicacion-form textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-family: var(--font-body);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+}
+
+.submit-button {
+  width: 100%;
+  padding: 0.8rem;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-radius: 200px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.submit-button:hover:not(:disabled) {
+  background-color: var(--color-secondary);
+}
+
+.submit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ordenamiento-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-orden {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 200px;
+  background: white;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-orden.active {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.error-text {
+  color: var(--color-danger);
+  font-size: 0.8rem;
+  margin-top: -0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.avatar-scaler {
+  transition: all 0.3s ease;
+  border-color: var(--color-border);
+}
+
+.avatar-scaler:hover {
+  border-color: var(--color-primary);
+  background-color: #f8fafc;
+}
+
+.camera-icon {
+  font-size: 2rem; 
+  display: block;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

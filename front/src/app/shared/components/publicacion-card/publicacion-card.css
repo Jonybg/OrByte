@@ -1,0 +1,92 @@
+.publicacion-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px var(--color-shadow);
+  transition: transform 0.2s ease;
+}
+
+.publicacion-card:hover {
+  transform: translateY(-2px);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-bg-alt);
+}
+
+.username {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.fecha {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--color-neutral);
+}
+
+.titulo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.descripcion {
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.imagen-publicacion {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  max-height: 400px;
+  object-fit: contain;
+}
+
+.card-footer {
+  display: flex;
+  gap: 10px;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Botones de la card */
+.btn-like, .btn-eliminar {
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.btn-like:hover {
+  background: var(--color-bg-hover);
+  border-color: var(--color-secondary);
+}
+
+.btn-eliminar {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.btn-eliminar:hover {
+  background: var(--color-danger);
+  color: var(--color-white);
+}
