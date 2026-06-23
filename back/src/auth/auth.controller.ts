@@ -1,8 +1,9 @@
-import { Controller, Post, Body, Get, UseInterceptors, UploadedFile, HttpCode, HttpStatus, Req } from '@nestjs/common';
+import { Controller, Post, Body, Get, UseInterceptors, UploadedFile, HttpCode, HttpStatus, Req, UseGuards } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { AuthService } from './auth.service';
 import { CreateUserDto } from '../users/dto/create-user.dto';
 import { multerConfig } from 'src/cloudinary/multer.confi';
+import { JwtAuthGuard } from './guards/jwt-auth.guard';
 
 
 @Controller('auth')
@@ -28,6 +29,39 @@ export class AuthController {
     return this.authService.login(identifier, contrasena);
   }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  @UseGuards(JwtAuthGuard)
   @Get('perfil')
   @HttpCode(HttpStatus.OK)
   async obtenerPerfil(@Req() req: any) {

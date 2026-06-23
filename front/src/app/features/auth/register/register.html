@@ -6,7 +6,7 @@
     <h1>Unete a la Comunidad de Orbit!</h1>
     <h2>Crea tu perfil y conecta con miles de usuarios</h2>
 
-    <label for="nombre">Nombre:</label>
+    <label for="nombre">nombre:</label>
     <input placeholder="Ej: Jonathan" id="nombre" formControlName="nombre" type="text">
 
     @if (form.get('nombre')?.touched) {
@@ -21,7 +21,7 @@
       }
     }
 
-    <label for="apellido">Apellido:</label>
+    <label for="apellido">apellido:</label>
     <input placeholder="EJ: Bello" id="apellido" formControlName="apellido" type="text">
 
     @if (form.get('apellido')?.touched) {
@@ -36,7 +36,7 @@
       }
     }
 
-    <label for="correo">Correo:</label>
+    <label for="correo">correo:</label>
     <input placeholder="EJ: jonathanbello@gmail.com" id="correo" formControlName="correo" type="email">
 
     @if (form.get('correo')?.touched) {
@@ -48,7 +48,7 @@
       }
     }
 
-    <label for="username">Nombre de usuario:</label>
+    <label for="username">nombre de usuario:</label>
     <input placeholder="EJ: jonybello123" id="username" formControlName="username" type="text">
 
     @if (form.get('username')?.touched) {
@@ -66,7 +66,7 @@
       }
     }
 
-    <label for="contrasena">Contraseña:</label>
+    <label for="contrasena">contraseña:</label>
     <input id="contrasena" formControlName="contrasena" placeholder="*******" type="password">
 
     @if(form.get('contrasena')?.touched){
@@ -78,7 +78,7 @@
       }
     }
 
-    <label for="repetirContraseña">Repita su contraseña:</label>
+    <label for="repetirContraseña">repita su contraseña:</label>
     <input type="password" id="repetirContraseña" formControlName="repetirContraseña" placeholder="*******">
 
     @if (form.get('repetirContraseña')?.touched) {
@@ -92,7 +92,7 @@
 
 
     
-  <label for="perfil">Tipo de cuenta:</label>
+  <label for="perfil">tipo de cuenta:</label>
     <select id="perfil" formControlName="perfil" class="select-perfil">
       <option value="usuario" selected>Usuario </option>
       <option value="administrador">Administrador</option>
@@ -102,16 +102,21 @@
     <span class="error-text">El perfil es requerido</span>
 }
 
-    <label for="fechaNacimiento">Fecha de nacimiento:</label>
+    <label for="fechaNacimiento">fecha de nacimiento:</label>
     <input max="2013-06-10" id="fechaNacimiento" formControlName="fechaNacimiento" type="date">
 
     @if (form.get('fechaNacimiento')?.touched) {
       @if (form.get('fechaNacimiento')?.hasError('required')) {
         <span class="error-text">La fecha de nacimiento es obligatoria.</span>
       }
+    @if (form.get('fechaNacimiento')?.hasError('fechaMaxima')) {
+        <span class="error-text">
+          Debes tener al menos 13 años.
+        </span>
+  }
     }
 
-    <label for="descripcion">Ingrese una breve descripcion:</label>
+    <label for="descripcion">ingrese una breve descripcion:</label>
     <textarea placeholder="EJ: Estudiante de la tecnicatura universitaria de programacion en la UTN buscando nuevas amistades!" name="descripcion" id="descripcion" formControlName="descripcion"></textarea>
 
     @if (form.get('descripcion')?.touched) {
@@ -126,7 +131,7 @@
       }
     }
 
-    <label class="titulo-imagen">Imagen de perfil</label>
+    <label class="titulo-imagen">imagen de perfil</label>
     
     <div class="avatar-upload-container">
       <label for="imagen" class="avatar-scaler cursor-pointer">

@@ -37,6 +37,22 @@ export class AlertsService {
     });
   }
 
+  confirmarEliminar(): Promise<boolean> {
+  return Swal.fire({
+    title: '¿Estás seguro?',
+    text: "Esta acción no se puede deshacer.",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: 'var(--color-danger)',
+    cancelButtonColor: 'var(--color-secondary)',
+    confirmButtonText: 'Sí, eliminar',
+    cancelButtonText: 'Cancelar',
+    customClass: {
+      popup: 'swal-orbit-neon'
+    }
+  }).then((result) => result.isConfirmed);
+}
+
 
   registerSuccess() {
     Swal.fire({

@@ -1,0 +1,33 @@
+@if (publicacion) {
+  <div class="publicacion-card">
+    <div class="card-header">
+      <img [src]="autorData.imagenPerfil" [alt]="autorData.username" class="avatar" />
+      <span class="username">{{ autorData.username }}</span>
+      <span class="fecha">{{ publicacion.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+    </div>
+
+    <div class="card-body">
+      <h3 class="titulo">{{ publicacion.titulo }}</h3>
+      <p class="descripcion">{{ publicacion.descripcion }}</p>
+
+      @if (publicacion.imagenUrl) {
+        <img [src]="publicacion.imagenUrl" [alt]="publicacion.titulo" class="imagen-publicacion" />
+      }
+    </div>
+
+    <div class="card-footer">
+      <button (click)="toggleLike()" class="flex items-center gap-2 transition-transform hover:scale-105">
+  <span class="text-xl">
+    {{ yaDioLike ? '❤️' : '🤍' }}
+  </span>
+  <span class="font-semibold text-sm">
+    {{ publicacion.likes.length }}
+  </span>
+</button>
+
+      @if (esMiPublicacion || perfil === 'administrador') {
+        <button (click)="onEliminar()" class="btn-eliminar">Eliminar</button>
+      }
+    </div>
+  </div>
+}

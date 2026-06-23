@@ -6,10 +6,13 @@ import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { CloudinaryModule } from 'src/cloudinary/cloudinary.module';
 
+import { PassportModule } from '@nestjs/passport';
+import { JwtStrategy } from './strategies/jwt.strategy';
 @Module({
   imports:[
     UsersModule,
     CloudinaryModule,
+    PassportModule.register({defaultStrategy: 'jwt'}),
     JwtModule.registerAsync({
       imports:[ConfigModule],
       useFactory:(configService: ConfigService)=>({
@@ -19,7 +22,8 @@ import { CloudinaryModule } from 'src/cloudinary/cloudinary.module';
       inject:[ConfigService]
     }),
   ],
-  providers: [AuthService],
-  controllers: [AuthController]
+  providers: [AuthService,JwtStrategy],
+  controllers: [AuthController],
+  exports:[PassportModule]
 })
 export class AuthModule {}

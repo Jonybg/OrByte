@@ -43,7 +43,7 @@ export class Login {
       localStorage.setItem('token', respuesta.token);
       console.log(respuesta)
 
-      localStorage.setItem('user', JSON.stringify(respuesta.usuario));
+      localStorage.setItem('usuario', JSON.stringify(respuesta.usuario));
 
 
       

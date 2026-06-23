@@ -70,6 +70,42 @@ export class AuthService {
     };
   }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
   async perfil(userId: string) {
     const usuario = await this.usersService.findById(userId);
     if (!usuario || !usuario.activo) {
