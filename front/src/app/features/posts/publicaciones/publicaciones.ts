@@ -6,11 +6,11 @@ import { Publicacion } from '../../../core/models/publicacion';
 import { PublicacionesService, FiltrosPublicaciones } from '../../../core/services/publicaciones.service';
 import { LikePayload, PublicacionCard } from '../../../shared/components/publicacion-card/publicacion-card';
 import { AuthService } from '../../../core/services/auth.service';
-
+import { PublicacionDetalleComponent } from '../../../shared/components/publicacion-detalle.component/publicacion-detalle.component';
 @Component({
   selector: 'app-publicaciones',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, PublicacionCard],
+  imports: [CommonModule, ReactiveFormsModule, PublicacionCard, PublicacionDetalleComponent],
   templateUrl: './publicaciones.html',
   styleUrls: ['./publicaciones.css'],
 })
@@ -21,7 +21,7 @@ export class Publicaciones implements OnInit {
   user = signal<User | null>(null);
   publicaciones = signal<Publicacion[]>([]);
   imagenPreview = signal<string | null>(null);
-  
+  publicacionSeleccionada: any = null;
   creando = false;
   cargando = false;
   loadingPublicacion = false;
@@ -144,4 +144,10 @@ onLikeToggle(evento: LikePayload): void {
   });
 
 }
+
+abrirDetalle(pub: any) {
+  this.publicacionSeleccionada = pub;
+}
+
+
 }

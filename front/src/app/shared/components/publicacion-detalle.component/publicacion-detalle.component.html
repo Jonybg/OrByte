@@ -1,0 +1,105 @@
+<div class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4" (click)="cerrarModal()">
+  <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden flex shadow-2xl" (click)="$event.stopPropagation()">
+    
+    <div class="flex-1 bg-black flex items-center justify-center min-h-[400px] rounded-l-2xl overflow-hidden">
+      <img [src]="publicacion.imagenUrl" [alt]="publicacion.titulo" class="w-full h-full object-contain max-h-[580px]">
+    </div>
+
+    <div class="w-[340px] flex flex-col max-h-[580px]">
+
+      <div class="p-5 pb-3 border-b border-gray-100">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <img [src]="publicacion.autor?.imagenPerfil" class="w-9 h-9 rounded-full object-cover bg-gray-100">
+            <div>
+              <p class="text-sm font-medium">{{ publicacion.autor?.username }}</p>
+              <p class="text-xs text-gray-400">{{ publicacion.createdAt | date:'dd/MM/yyyy' }}</p>
+            </div>
+          </div>
+          <button (click)="cerrarModal()" class="text-gray-400 hover:text-gray-700 p-1 rounded-lg">
+            <span class="text-xl leading-none">&times;</span>
+          </button>
+        </div>
+        <h2 class="font-medium text-gray-900">{{ publicacion.titulo }}</h2>
+        <p class="text-sm text-gray-500 mt-1">{{ publicacion.descripcion }}</p>
+
+        <div class="flex items-center gap-4 mt-3">
+          <button class="flex items-center gap-1.5 text-sm text-gray-500">
+            ❤️ {{ publicacion.likes?.length || 0 }}
+          </button>
+          <span class="text-sm text-gray-400">{{ comentarios().length }} comentarios</span>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 flex flex-col gap-3">
+
+        @if (cargando() && comentarios().length === 0) {
+          <div class="flex justify-center py-6">
+            <span class="text-sm text-gray-400">Cargando comentarios...</span>
+          </div>
+        }
+
+        @for (c of comentarios(); track c._id) {
+          <div class="flex gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-cyan-100 flex items-center justify-center text-xs font-medium text-cyan-700 shrink-0">
+              <img class="rounded-3xl w-full h-full object-cover" [src]="c.usuarioId.imagenPerfil || usuarioActual?.imagenPerfil" alt="">
+            </div>
+            <div class="flex-1">
+              @if (editandoId === c._id) {
+                <div class="flex gap-2 items-center">
+                  <input [(ngModel)]="mensajeEditado" class="flex-1 text-sm border border-gray-200 rounded-lg px-3 py-1.5 outline-none focus:border-cyan-400">
+                  <button (click)="guardarEdicion(c)" class="text-xs text-cyan-600 font-medium">Guardar</button>
+                  <button (click)="cancelarEdicion()" class="text-xs text-gray-400">Cancelar</button>
+                </div>
+              } @else {
+                <div class="bg-gray-50 rounded-2xl rounded-tl-none px-3 py-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="text-xs font-medium text-gray-800">
+                      {{ c.usuarioId.username }}
+                      @if (c.modificado) { <span class="text-gray-400 font-normal">(editado)</span> }
+                    </p>
+                    @if (esMio(c)) {
+                      <button (click)="iniciarEdicion(c)" class="text-xs text-gray-400 hover:text-cyan-500">Editar</button>
+                    }
+                  </div>
+                  <p class="text-sm text-gray-600 leading-snug">{{ c.mensaje }}</p>
+                  <p class="text-[11px] text-gray-400 mt-1">{{ c.fecha | date:'dd/MM/yy HH:mm' }}</p>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        @if (!cargando() && comentarios().length === 0) {
+          <p class="text-center text-sm text-gray-400 italic py-6">Sin comentarios aún. ¡Sé el primero!</p>
+        }
+
+        @if (hayMas() && !cargando()) {
+          <button (click)="cargarMas()" class="text-xs text-cyan-500 hover:text-cyan-700 font-medium text-center py-2 transition-colors">
+            Cargar más comentarios
+          </button>
+        }
+
+        @if (cargando() && comentarios().length > 0) {
+          <div class="flex justify-center py-2">
+            <span class="text-sm text-gray-400">Cargando...</span>
+          </div>
+        }
+
+      </div>
+
+      <div class="p-3 border-t border-gray-100">
+        <div class="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-4 py-1.5">
+          <input [(ngModel)]="nuevoComentario" (keydown.enter)="enviarComentario()"
+                 placeholder="Agregar un comentario..."
+                 class="flex-1 bg-transparent text-sm outline-none text-gray-800 placeholder-gray-400 min-w-0">
+          <button (click)="enviarComentario()" [disabled]="!nuevoComentario.trim() || enviando()"
+                  class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center shrink-0 disabled:opacity-40 hover:bg-cyan-600 transition-colors">
+            <span class="text-white text-sm">➤</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

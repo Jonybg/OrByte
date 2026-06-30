@@ -108,4 +108,37 @@ export class AlertsService {
       }
     });
   }
+
+
+  sesionPorVencer(): Promise<boolean> {
+  return Swal.fire({
+    title: '¿Seguís ahí?',
+    text: 'Tu sesión vence en 5 minutos. ¿Querés extenderla?',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: 'var(--color-primary)',
+    cancelButtonColor: 'var(--color-danger)',
+    confirmButtonText: 'Extender sesión',
+    cancelButtonText: 'Cerrar sesión',
+    customClass: {
+      popup: 'swal-orbit-neon'
+    }
+  }).then((result) => result.isConfirmed);
+}
+
+sesionExpirada() {
+  Swal.fire({
+    icon: 'error',
+    title: 'Sesión expirada',
+    text: 'Tu sesión ha vencido. Iniciá sesión nuevamente.',
+    iconColor: 'var(--color-danger)',
+    confirmButtonColor: 'var(--color-primary)',
+    timer: 3000,
+    timerProgressBar: true,
+    showConfirmButton: false,
+    customClass: {
+      popup: 'swal-orbit-neon'
+    }
+  });
+}
 }

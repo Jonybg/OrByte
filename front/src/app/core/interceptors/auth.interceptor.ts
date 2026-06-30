@@ -1,20 +1,24 @@
-import { HttpInterceptorFn } from "@angular/common/http";
-import { inject } from "@angular/core";
-import { AuthService } from "../services/auth.service";
+import { HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { catchError, throwError } from 'rxjs';
 
-export const authInterceptor: HttpInterceptorFn = (req,next) =>{
-    const authService = inject(AuthService);
-    const token = authService.getToken();
-    
+export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const router = inject(Router);
+  const token = localStorage.getItem('token');
 
-    if(token){
-        req = req.clone({
-            setHeaders:{
-                Authorization: `Bearer ${token}`
-            }
-        })
-    }
+  const reqConToken = token
+    ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
+    : req;
 
-
-    return next(req)
-}
+  return next(reqConToken).pipe(
+    catchError((err) => {
+      if (err.status === 401) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('usuario');
+        router.navigate(['/auth/login']);
+      }
+      return throwError(() => err);
+    })
+  );
+};

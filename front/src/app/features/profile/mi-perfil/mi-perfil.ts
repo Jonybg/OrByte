@@ -3,10 +3,11 @@ import { PublicacionesService } from '../../../core/services/publicaciones.servi
 import { User } from '../../../core/models/user.model';
 import { Publicacion } from '../../../core/models/publicacion';
 import { PublicacionCard } from "../../../shared/components/publicacion-card/publicacion-card";
+import { PublicacionDetalleComponent } from "../../../shared/components/publicacion-detalle.component/publicacion-detalle.component";
 
 @Component({
   selector: 'app-mi-perfil',
-  imports: [PublicacionCard],
+  imports: [PublicacionCard, PublicacionDetalleComponent],
   templateUrl: './mi-perfil.html',
   styleUrl: './mi-perfil.css',
 })
@@ -16,6 +17,7 @@ export class MiPerfil implements OnInit {
   user = signal<User| null>(null);
   misPublicaciones = signal<Publicacion[]>([]);
   cargando = false;
+  publicacionSeleccionada: any = null;
 
 ngOnInit(): void {
     const userJson = localStorage.getItem('usuario');
@@ -27,6 +29,10 @@ ngOnInit(): void {
       this.cargarMisPublicaciones(userData._id);
     }
   }
+
+  abrirDetalle(pub: any) {
+  this.publicacionSeleccionada = pub;
+}
 
 
 cargarMisPublicaciones(userId: string): void {

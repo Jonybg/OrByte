@@ -46,5 +46,13 @@ getUsuario(): User | null {
     return !!this.getToken();
   }
 
+autorizar(): Observable<any> {
+  return this.http.get(`${this.baseUrl}/perfil`);
+}
+
+refresh(): Observable<any> {
+  return this.http.post(`${this.baseUrl}/refresh`, {});
+}
+
 
 }

@@ -11,9 +11,19 @@
   
   <div class="grid gap-6">
     @for (pub of misPublicaciones(); track pub._id) {
-      <app-publicacion-card [publicacion]="pub"></app-publicacion-card>
+      <app-publicacion-card 
+        [publicacion]="pub" 
+        (abrirDetalle)="abrirDetalle($event)">
+      </app-publicacion-card>
     } @empty {
       <p class="text-center text-slate-500 italic">Aún no has realizado ninguna publicación.</p>
     }
   </div>
+
+  @if(publicacionSeleccionada) {
+    <app-publicacion-detalle 
+      [publicacion]="publicacionSeleccionada"
+      (cerrar)="publicacionSeleccionada = null">
+    </app-publicacion-detalle>
+  }
 </div>

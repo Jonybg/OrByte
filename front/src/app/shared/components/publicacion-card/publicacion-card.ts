@@ -1,15 +1,4 @@
-import {
-  Component,
-  inject,
-  Input,
-  OnInit,
-  OnChanges,
-  SimpleChanges,
-  Output,
-  EventEmitter,
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-} from '@angular/core';
+import {Component,inject,Input,OnInit,SimpleChanges,Output,EventEmitter, ChangeDetectorRef} from '@angular/core';
 import { Publicacion } from '../../../core/models/publicacion';
 import { AuthService } from '../../../core/services/auth.service';
 import { DatePipe } from '@angular/common';
@@ -34,7 +23,7 @@ export class PublicacionCard implements OnInit {
   @Input() publicacion?: Publicacion;
   @Output() likeToggle = new EventEmitter<LikePayload>();
   @Output() eliminar   = new EventEmitter<string>();
-
+  @Output() abrirDetalle = new EventEmitter<any>();
   usuarioId       = '';
   perfil          = '';
   yaDioLike       = false;
