@@ -4,6 +4,7 @@ import { AlertsService } from '../../../shared/components/alerts/alert.component
 import { AuthService } from '../../../core/services/auth.service';
 import { firstValueFrom } from 'rxjs';
 import { Router } from '@angular/router';
+import { SessionService } from '../../../core/services/session.service';
 
 
 @Component({
@@ -16,6 +17,8 @@ export class Login {
   private alerts  = inject(AlertsService);
   private authService = inject(AuthService);
   private router = inject(Router)
+  private sessionService = inject(SessionService);
+
   loading = false;
   form = new FormGroup({
     correo: new FormControl("", [Validators.required, Validators.email]),
@@ -44,6 +47,7 @@ export class Login {
       console.log(respuesta)
 
       localStorage.setItem('usuario', JSON.stringify(respuesta.usuario));
+      this.sessionService.iniciarContador();
 
 
       

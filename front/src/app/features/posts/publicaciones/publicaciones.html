@@ -10,7 +10,7 @@
   }
 
   <div class="flex flex-col items-center mb-8 gap-4">
-    <button (click)="toggleForm()" class="submit-button !mt-0 w-auto px-8 transition-all hover:scale-105">
+    <button (click)="toggleForm()" class="submit-button mt-0! w-auto px-8 transition-all hover:scale-105">
       {{ creando ? 'Cancelar' : 'Nueva Publicación' }}
     </button>
     
@@ -37,7 +37,7 @@
 
         <label for="imagen" class="cursor-pointer block border-2 border-dashed p-4 mt-2 rounded-lg text-center hover:border-cyan-500 transition-colors">
           @if (imagenPreview()) {
-            <img [src]="imagenPreview()" class="max-h-[200px] mx-auto rounded-lg">
+            <img [src]="imagenPreview()" class="max-h-50 mx-auto rounded-lg">
           } @else {
             <div class="flex flex-col items-center">
               <span class="text-3xl">📸</span>
@@ -56,10 +56,13 @@
 
   <div class="lista-publicaciones grid gap-6">
     @for (pub of publicaciones(); track pub._id) {
-      <app-publicacion-card [publicacion]="pub" (likeToggle)="onLikeToggle($event)" (eliminar)="onEliminar($event)"></app-publicacion-card>
+      <app-publicacion-card [publicacion]="pub" (likeToggle)="onLikeToggle($event)" (abrirDetalle)="abrirDetalle($event)" (eliminar)="onEliminar($event)"></app-publicacion-card>
     } @empty {
       <p class="text-center text-slate-500 italic">No hay publicaciones disponibles.</p>
     }
+
+    
+
 
     @if (hayMas && publicaciones().length > 0) {
       <div class="flex justify-center my-8">
@@ -69,4 +72,12 @@
       </div>
     }
   </div>
+
+    @if(publicacionSeleccionada){
+      <app-publicacion-detalle [publicacion]="publicacionSeleccionada"
+        (cerrar)="publicacionSeleccionada= null">
+        
+      </app-publicacion-detalle>}
+
+
 </div>

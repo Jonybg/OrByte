@@ -72,6 +72,21 @@ export class AuthService {
 
 
 
+  // eslint-disable-next-line @typescript-eslint/require-await
+  async refreshToken(user: any) {
+  const payload = { 
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
+    sub: user.userId, 
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
+    username: user.username, 
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
+    perfil: user.perfil 
+  };
+  
+  return {
+    token: this.jwtService.sign(payload),
+  };
+}
 
 
 

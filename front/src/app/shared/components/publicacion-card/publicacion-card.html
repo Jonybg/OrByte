@@ -1,5 +1,5 @@
 @if (publicacion) {
-  <div class="publicacion-card">
+  <div class="publicacion-card cursor-pointer " (click)="abrirDetalle.emit(publicacion)"  >
     <div class="card-header">
       <img [src]="autorData.imagenPerfil" [alt]="autorData.username" class="avatar" />
       <span class="username">{{ autorData.username }}</span>
@@ -11,12 +11,12 @@
       <p class="descripcion">{{ publicacion.descripcion }}</p>
 
       @if (publicacion.imagenUrl) {
-        <img [src]="publicacion.imagenUrl" [alt]="publicacion.titulo" class="imagen-publicacion" />
+        <img [src]="publicacion.imagenUrl"   [alt]="publicacion.titulo" class="imagen-publicacion" />
       }
     </div>
 
     <div class="card-footer">
-      <button (click)="toggleLike()" class="flex items-center gap-2 transition-transform hover:scale-105">
+      <button (click)="toggleLike(); $event.stopPropagation()   "   class="flex items-center gap-2 transition-transform hover:scale-105">
   <span class="text-xl">
     {{ yaDioLike ? '❤️' : '🤍' }}
   </span>

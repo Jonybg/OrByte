@@ -6,6 +6,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { PublicationModule } from './publicaciones/publication.module';
+import { ComentarioModule } from './comentarios/comentario.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { PublicationModule } from './publicaciones/publication.module';
     UsersModule,
     AuthModule,
     PublicationModule,
+    ComentarioModule
   ],
   controllers: [AppController],
   providers: [AppService],

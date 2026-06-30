@@ -29,6 +29,13 @@ export class AuthController {
     return this.authService.login(identifier, contrasena);
   }
 
+  @UseGuards(JwtAuthGuard)
+  @Post('refresh')
+  refresh(@Req() req: any) {
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+    return this.authService.refreshToken(req.user);
+  } 
+
 
 
 
