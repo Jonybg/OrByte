@@ -1,0 +1,54 @@
+<div class="p-6 max-w-5xl mx-auto">
+  <div class="flex items-center justify-between mb-4">
+    <h1 class="text-xl font-semibold text-gray-800">Usuarios</h1>
+    <button (click)="mostrarModal.set(true)" class="bg-cyan-500 hover:bg-cyan-600 text-white text-sm font-medium px-4 py-2 rounded-full">
+      + Nuevo usuario
+    </button>
+  </div>
+
+  @if (cargando()) {
+    <p class="text-gray-400 text-sm">Cargando usuarios...</p>
+  }
+
+  @if (!cargando()) {
+    <div class="bg-white rounded-2xl shadow overflow-hidden overflow-x-auto ">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 text-gray-500 text-left">
+          <tr>
+            <th class="px-4 py-3">Usuario</th>
+            <th class="px-4 py-3">Correo</th>
+            <th class="px-4 py-3">Perfil</th>
+            <th class="px-4 py-3">Estado</th>
+            <th class="px-4 py-3">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (u of usuarios(); track u._id) {
+            <tr  [appResaltarActivo]="u.activo" class="border-t border-gray-100">
+              <td class="px-4 py-3">{{ u.username }}</td>
+              <td class="px-4 py-3">{{ u.correo }}</td>
+              <td class="px-4 py-3">{{ u.perfil }}</td>
+              <td class="px-4 py-3">
+                <span [class.text-green-600]="u.activo" [class.text-red-500]="!u.activo">
+                  {{ u.activo ? 'Activo' : 'Deshabilitado' }}
+                </span>
+              </td>
+              <td class="px-4 py-3">
+                <button  [appTooltip]="u.activo ? 'Deshabilitar usuario' : 'Habilitar usuario'" (click)="toggleActivo(u)"
+                        class="text-xs font-medium px-3 py-1 rounded-full"
+                        [class.bg-red-50]="u.activo" [class.text-red-600]="u.activo"
+                        [class.bg-green-50]="!u.activo" [class.text-green-600]="!u.activo">
+                  {{ u.activo ? 'Deshabilitar' : 'Habilitar' }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (mostrarModal()) {
+    <app-crear-user-modal (cerrar)="mostrarModal.set(false)" (creado)="onUsuarioCreado($event)" />
+  }
+</div>

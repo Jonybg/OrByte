@@ -32,12 +32,17 @@ export const routes: Routes = [
       { path: 'mi-perfil', loadComponent: () => import('./features/profile/mi-perfil/mi-perfil').then(m => m.MiPerfil) }
     ]
   },
-
   {
     path: 'admin',
     canActivate: [authGuard],
     loadComponent: () => import('./layouts/admin-layout/admin-layout').then(m => m.AdminLayout),
-    children: []
+    children: [
+      { path: 'usuarios', loadComponent: () => import('./shared/components/usuarios/usuarios').then(m => m.Usuarios) },
+      { path: 'publicaciones', loadComponent: () => import('./features/posts/publicaciones/publicaciones').then(m => m.Publicaciones) },
+      { path: 'mi-perfil', loadComponent: () => import('./features/profile/mi-perfil/mi-perfil').then(m => m.MiPerfil) },
+      {path:  'estadisticas',loadComponent:()=>import('./shared/components/dashboard/estadisticas/estadisticas').then(m=>m.Estadisticas)},
+      { path: '', redirectTo: 'usuarios', pathMatch: 'full' }
+    ]
   },
 
   { path: '**', redirectTo: '/loading' }

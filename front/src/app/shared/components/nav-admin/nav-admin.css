@@ -1,0 +1,110 @@
+.navbar {
+  background-color: var(--color-primary);
+  border-bottom: 2px solid var(--color-secondary);
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.nav-logo img {
+  height: 40px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+}
+
+.nav-logo span {
+  color: var(--color-white);
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--color-neutral);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover, 
+.active-link {
+  color: var(--color-secondary) !important;
+}
+
+.logout-btn {
+  border: 1px solid var(--color-danger);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  color: var(--color-danger) !important;
+  transition: all 0.3s ease !important;
+}
+
+.logout-btn:hover {
+  background-color: var(--color-danger);
+  color: var(--color-white) !important;
+}
+
+
+/* Estilo del botón hamburguesa */
+.hamburger {
+  display: none; /* Oculto en escritorio */
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: var(--color-white);
+}
+
+
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+
+  .nav-links {
+    display: none; 
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-primary);
+    flex-direction: column;
+    padding: 2rem 0;
+    gap: 1.5rem;
+    border-bottom: 2px solid var(--color-secondary);
+  }
+
+  .nav-links.show {
+    display: flex; 
+  }
+}

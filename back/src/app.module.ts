@@ -7,6 +7,7 @@ import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { PublicationModule } from './publicaciones/publication.module';
 import { ComentarioModule } from './comentarios/comentario.module';
+import { EstadisticasModule } from './estadisticas/estadisticas.mudule';
 
 @Module({
   imports: [
@@ -23,7 +24,8 @@ import { ComentarioModule } from './comentarios/comentario.module';
     UsersModule,
     AuthModule,
     PublicationModule,
-    ComentarioModule
+    ComentarioModule,
+    EstadisticasModule
   ],
   controllers: [AppController],
   providers: [AppService],

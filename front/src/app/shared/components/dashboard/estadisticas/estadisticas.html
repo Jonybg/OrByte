@@ -1,0 +1,60 @@
+<div class="contenedor">
+
+    <h1>Dashboard de Estadísticas</h1>
+
+    <div class="rango-fechas">
+        <h3>{{ desde | dateRange:hasta }}</h3>
+    </div>
+
+<div class="filtros flex flex-wrap gap-3 items-end">
+    
+    <div>
+        <label>Desde</label>
+        <input type="date" [(ngModel)]="desde">
+    </div>
+    <div>
+        <label>Hasta</label>
+        <input type="date" [(ngModel)]="hasta">
+    </div>
+    <button class="w-full sm:w-auto" (click)="buscar()">
+        Buscar
+    </button>
+</div>
+
+    <div class="grafico">
+
+        <h2>Publicaciones por usuario</h2>
+
+        <canvas
+            baseChart
+            [type]="barChartType"
+            [data]="barChartData">
+        </canvas>
+
+    </div>
+
+    <div class="grafico">
+
+        <h2>Comentarios por lapso</h2>
+
+        <canvas
+            baseChart
+            [type]="lineChartType"
+            [data]="lineChartData">
+        </canvas>
+
+    </div>
+
+    <div class="grafico">
+
+        <h2>Comentarios por publicación</h2>
+
+        <canvas
+            baseChart
+            [type]="pieChartType"
+            [data]="pieChartData">
+        </canvas>
+
+    </div>
+
+</div>

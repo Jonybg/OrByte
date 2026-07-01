@@ -28,4 +28,28 @@ export class UsersService {
   async findById(id: string): Promise<UserDocument | null> {
   return this.usersRepository.findById(id);
 }
+
+async findAll() {
+  return this.usersRepository.findAll();
+}
+
+async deshabilitar(id: string): Promise<UserDocument> {
+  const usuario = await this.usersRepository.findById(id);
+  if (!usuario) {
+    throw new BadRequestException('Usuario no encontrado');
+  }
+  const actualizado = await this.usersRepository.setActivo(id, false);
+  return actualizado!;
+}
+
+async habilitar(id: string): Promise<UserDocument> {
+  const usuario = await this.usersRepository.findById(id);
+  if (!usuario) {
+    throw new BadRequestException('Usuario no encontrado');
+  }
+  const actualizado = await this.usersRepository.setActivo(id, true);
+  return actualizado!;
+}
+
+
 }

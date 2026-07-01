@@ -1,0 +1,150 @@
+<div class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4" (click)="cerrar.emit()">
+  <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6" (click)="$event.stopPropagation()">
+
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-semibold text-gray-800">Nuevo usuario</h2>
+      <button (click)="cerrar.emit()" class="text-gray-400 hover:text-gray-700 text-xl leading-none">&times;</button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="crear()" class="flex flex-col gap-1">
+
+      <div class="flex justify-center mb-2">
+        <label class="cursor-pointer">
+          <div class="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center overflow-hidden border border-gray-200">
+            @if (imagenPreview()) {
+              <img [src]="imagenPreview()" class="w-full h-full object-cover">
+            } @else {
+              <span class="text-gray-400 text-xs">Foto</span>
+            }
+          </div>
+          <input type="file" accept="image/*" (change)="onFileSelected($event)" class="hidden">
+        </label>
+      </div>
+      @if (form.get('nombre')?.touched && !imagenFile()) {
+        <span class="text-xs text-red-500 text-center mb-2">Debe seleccionar una imagen de perfil.</span>
+      }
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <input formControlName="nombre" placeholder="Nombre" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-cyan-400">
+          @if (form.get('nombre')?.touched) {
+            @if (form.get('nombre')?.hasError('required')) {
+              <span class="text-xs text-red-500">El nombre es requerido</span>
+            } @else if (form.get('nombre')?.hasError('minlength')) {
+              <span class="text-xs text-red-500">Mínimo 2 caracteres</span>
+            } @else if (form.get('nombre')?.hasError('maxlength')) {
+              <span class="text-xs text-red-500">Máximo 10 caracteres</span>
+            }
+          }
+        </div>
+        <div>
+          <input formControlName="apellido" placeholder="Apellido" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-cyan-400">
+          @if (form.get('apellido')?.touched) {
+            @if (form.get('apellido')?.hasError('required')) {
+              <span class="text-xs text-red-500">El apellido es requerido</span>
+            } @else if (form.get('apellido')?.hasError('minlength')) {
+              <span class="text-xs text-red-500">Mínimo 2 caracteres</span>
+            } @else if (form.get('apellido')?.hasError('maxlength')) {
+              <span class="text-xs text-red-500">Máximo 10 caracteres</span>
+            }
+          }
+        </div>
+      </div>
+
+      <div>
+        <input formControlName="correo" placeholder="Correo" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-cyan-400">
+        @if (form.get('correo')?.touched) {
+          @if (form.get('correo')?.hasError('required')) {
+            <span class="text-xs text-red-500">El correo es requerido</span>
+          } @else if (form.get('correo')?.hasError('email')) {
+            <span class="text-xs text-red-500">Formato de correo no válido</span>
+          }
+        }
+      </div>
+
+      <div>
+        <input formControlName="username" placeholder="Username" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-cyan-400">
+        @if (form.get('username')?.touched) {
+          @if (form.get('username')?.hasError('required')) {
+            <span class="text-xs text-red-500">El username es requerido</span>
+          } @else if (form.get('username')?.hasError('pattern')) {
+            <span class="text-xs text-red-500">Solo letras y números</span>
+          } @else if (form.get('username')?.hasError('minlength')) {
+            <span class="text-xs text-red-500">Mínimo 3 caracteres</span>
+          } @else if (form.get('username')?.hasError('maxlength')) {
+            <span class="text-xs text-red-500">Máximo 15 caracteres</span>
+          }
+        }
+      </div>
+
+      <div>
+        <input formControlName="contrasena" type="password" placeholder="Contraseña" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-cyan-400">
+        @if (form.get('contrasena')?.touched) {
+          @if (form.get('contrasena')?.hasError('required')) {
+            <span class="text-xs text-red-500">La contraseña es requerida</span>
+          } @else if (form.get('contrasena')?.hasError('pattern')) {
+            <span class="text-xs text-red-500">Mín. 8 caracteres, una mayúscula y un número</span>
+          }
+        }
+      </div>
+
+      <div>
+        <input formControlName="repetirContrasena" type="password" placeholder="Repetir contraseña" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-cyan-400">
+        @if (form.get('repetirContrasena')?.touched) {
+          @if (form.get('repetirContrasena')?.hasError('required')) {
+            <span class="text-xs text-red-500">Repetí la contraseña</span>
+          } @else if (form.get('contrasena')?.value !== form.get('repetirContrasena')?.value) {
+            <span class="text-xs text-red-500">Las contraseñas no coinciden</span>
+          }
+        }
+      </div>
+
+      <div>
+        <input formControlName="fechaNacimiento" type="date" max="2013-06-10" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-cyan-400">
+        @if (form.get('fechaNacimiento')?.touched) {
+          @if (form.get('fechaNacimiento')?.hasError('required')) {
+            <span class="text-xs text-red-500">La fecha de nacimiento es obligatoria</span>
+          } @else if (form.get('fechaNacimiento')?.hasError('fechaMaxima')) {
+            <span class="text-xs text-red-500">Debe tener al menos 13 años</span>
+          }
+        }
+      </div>
+
+      <div>
+        <textarea formControlName="descripcion" placeholder="Descripción" rows="2" class="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-cyan-400 resize-none"></textarea>
+        @if (form.get('descripcion')?.touched) {
+          @if (form.get('descripcion')?.hasError('required')) {
+            <span class="text-xs text-red-500">La descripción es requerida</span>
+          } @else if (form.get('descripcion')?.hasError('minlength')) {
+            <span class="text-xs text-red-500">Mínimo 10 caracteres</span>
+          } @else if (form.get('descripcion')?.hasError('maxlength')) {
+            <span class="text-xs text-red-500">Máximo 200 caracteres</span>
+          }
+        }
+      </div>
+
+    <div class="flex flex-col gap-1">
+  <span class="text-sm text-gray-600">Tipo de cuenta:</span>
+  <div class="flex gap-4">
+    <label class="flex items-center gap-2 text-sm cursor-pointer">
+      <input type="radio" formControlName="perfil" value="usuario" class="accent-cyan-500">
+      Usuario
+    </label>
+    <label class="flex items-center gap-2 text-sm cursor-pointer">
+      <input type="radio" formControlName="perfil" value="administrador" class="accent-cyan-500">
+      Administrador
+    </label>
+  </div>
+  @if (form.get('perfil')?.touched && form.get('perfil')?.hasError('required')) {
+    <span class="text-xs text-red-500">El perfil es requerido</span>
+  }
+</div>
+
+      <button type="submit" [disabled]="enviando"
+              class="bg-cyan-500 hover:bg-cyan-600 text-white rounded-full py-2 text-sm font-medium mt-2 disabled:opacity-50">
+        {{ enviando ? 'Creando...' : 'Crear usuario' }}
+      </button>
+    </form>
+
+  </div>
+</div>
