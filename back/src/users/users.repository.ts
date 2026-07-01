@@ -47,4 +47,13 @@ async findById(id: string): Promise<UserDocument | null> {
 }
 
 
+async findAll(): Promise<UserDocument[]> {
+  return this.userModel.find().select('-contrasena').exec();
+}
+
+async setActivo(id: string, activo: boolean): Promise<UserDocument | null> {
+  return this.userModel.findByIdAndUpdate(id, { activo }, { new: true }).exec();
+}
+
+
 }

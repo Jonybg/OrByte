@@ -3,7 +3,8 @@ import { Publicacion } from '../../../core/models/publicacion';
 import { AuthService } from '../../../core/services/auth.service';
 import { DatePipe } from '@angular/common';
 import { AlertsService } from '../alerts/alert.component';
-
+import { TruncatePipe } from '../../pipes/truncate.pipe';
+import { ResaltarHoverDirective } from "../../directives/resaltar-hover.directive";
 export interface LikePayload {
   id: string;
   accion: 'like' | 'unlike';
@@ -11,7 +12,7 @@ export interface LikePayload {
 
 @Component({
   selector: 'app-publicacion-card',
-  imports: [DatePipe],
+  imports: [DatePipe, TruncatePipe, ResaltarHoverDirective],
   templateUrl: './publicacion-card.html',
   styleUrl: './publicacion-card.css',
 })

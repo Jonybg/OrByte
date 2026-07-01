@@ -1,5 +1,5 @@
 @if (publicacion) {
-  <div class="publicacion-card cursor-pointer " (click)="abrirDetalle.emit(publicacion)"  >
+  <div [appResaltarHover]="'#e0f2fe'" class="publicacion-card cursor-pointer " (click)="abrirDetalle.emit(publicacion)"  >
     <div class="card-header">
       <img [src]="autorData.imagenPerfil" [alt]="autorData.username" class="avatar" />
       <span class="username">{{ autorData.username }}</span>
@@ -8,7 +8,7 @@
 
     <div class="card-body">
       <h3 class="titulo">{{ publicacion.titulo }}</h3>
-      <p class="descripcion">{{ publicacion.descripcion }}</p>
+      <p class="descripcion">{{ publicacion.descripcion | truncate:50}}</p>
 
       @if (publicacion.imagenUrl) {
         <img [src]="publicacion.imagenUrl"   [alt]="publicacion.titulo" class="imagen-publicacion" />

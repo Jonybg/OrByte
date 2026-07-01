@@ -21,7 +21,11 @@ export class Loading implements OnInit {
     }
 
     this.authService.autorizar().subscribe({
-      next: () => setTimeout(() => this.router.navigate(['/home/publicaciones']), 1500),
+      next: (usuario) => {
+        localStorage.setItem('usuario', JSON.stringify(usuario));
+        const destino = usuario.perfil === 'administrador' ? '/admin/usuarios' : '/home/publicaciones';
+        setTimeout(() => this.router.navigate([destino]), 1500);
+      },
       error: () => {
         localStorage.removeItem('token');
         localStorage.removeItem('usuario');

@@ -50,22 +50,25 @@ export class Login {
       this.sessionService.iniciarContador();
 
 
-      
-      this.alerts.loginSuccess();
-      setTimeout(() => {
-        this.router.navigate(['/home/publicaciones']);
-      }, 1500); 
+    this.alerts.loginSuccess();
+    const destino = respuesta.usuario.perfil === 'administrador' ? '/admin/usuarios' : '/home/publicaciones';
+    setTimeout(() => {
+      this.router.navigate([destino]);
+    }, 1500);
 
     } catch (err: any) {
-      console.error('Error en login:', err);
-      
-      if (err.status === 401 || err.status === 400) {
-        this.alerts.loginFail();
-      } else {
-        this.alerts.registerFail();
-      }
-    } finally {
-      this.loading = false;
-    }
+  const mensaje = err.error?.message ?? '';
+  console.log('mensaje del error:', mensaje);
+  
+  if (mensaje.includes('deshabilitada')) {
+    this.alerts.cuentaDeshabilitada();
+  } else if (err.status === 401 || err.status === 400) {
+    this.alerts.loginFail();
+  } else {
+    this.alerts.registerFail();
+  }
+} finally {
+  this.loading = false;
+}
   }
 }

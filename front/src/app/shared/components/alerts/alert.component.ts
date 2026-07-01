@@ -141,4 +141,63 @@ sesionExpirada() {
     }
   });
 }
+
+
+confirmarAccion(activar: boolean): Promise<boolean> {
+  return Swal.fire({
+    title: activar ? '¿Habilitar usuario?' : '¿Deshabilitar usuario?',
+    text: activar
+      ? 'El usuario podrá volver a acceder a la aplicación.'
+      : 'El usuario no podrá acceder a la aplicación hasta ser habilitado nuevamente.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: activar ? 'var(--color-secondary)' : 'var(--color-danger)',
+    cancelButtonColor: 'var(--color-secondary)',
+    confirmButtonText: activar ? 'Sí, habilitar' : 'Sí, deshabilitar',
+    cancelButtonText: 'Cancelar',
+    customClass: {
+      popup: 'swal-orbit-neon'
+    }
+  }).then((result) => result.isConfirmed);
+}
+
+
+usuarioCreadoExito() {
+  Swal.fire({
+    icon: 'success',
+    title: 'Usuario creado',
+    text: 'El usuario fue registrado con éxito.',
+    confirmButtonColor: 'var(--color-secondary)',
+    customClass: {
+      popup: 'swal-orbit-neon'
+    }
+  });
+}
+
+errorGenerico(mensaje: string) {
+  Swal.fire({
+    icon: 'error',
+    title: 'Error',
+    text: mensaje,
+    confirmButtonColor: 'var(--color-primary)',
+    customClass: {
+      popup: 'swal-orbit-neon'
+    }
+  });
+}
+
+
+cuentaDeshabilitada() {
+  Swal.fire({
+    icon: 'error',
+    title: 'Cuenta deshabilitada',
+    text: 'Tu cuenta ha sido deshabilitada. Contactá a un administrador.',
+    iconColor: 'var(--color-danger)',
+    confirmButtonColor: 'var(--color-primary)',
+    customClass: {
+      popup: 'swal-orbit-neon'
+    }
+  });
+}
+
 }

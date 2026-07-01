@@ -13,7 +13,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(reqConToken).pipe(
     catchError((err) => {
-      if (err.status === 401) {
+      if (err.status === 401 && !req.url.includes('/auth/login') && !req.url.includes('/auth/register')) {
         localStorage.removeItem('token');
         localStorage.removeItem('usuario');
         router.navigate(['/auth/login']);

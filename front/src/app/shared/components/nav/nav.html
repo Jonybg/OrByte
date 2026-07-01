@@ -2,7 +2,7 @@
   <div class="nav-container">
     <div class="nav-logo" routerLink="/home/publicaciones">
       <img src="logoNav.png" alt="Orbit Logo">
-      <span>OrByte</span>
+      <span>OrByte </span><span>{{ user!.perfil | roleLabel }}</span>
     </div>
 
     <button class="hamburger" (click)="toggleMenu()">
